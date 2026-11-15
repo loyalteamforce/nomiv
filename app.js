@@ -51,7 +51,7 @@ fetch('routes.json')
     });
   })
   .catch(() => {
-    listEl.textContent = 'Не удалось загрузить маршруты.';
+    listEl.textContent = window.i18n ? window.i18n.t('routes_err') : 'Не удалось загрузить маршруты.';
   });
 
 searchEl.addEventListener('input', () => {
@@ -105,4 +105,5 @@ function showView(name) {
 
 tabs.forEach(t => t.addEventListener('click', () => showView(t.dataset.view)));
 window.addEventListener('resize', moveLamp);
+document.addEventListener('langchange', () => setTimeout(moveLamp, 0));
 showView(currentView);

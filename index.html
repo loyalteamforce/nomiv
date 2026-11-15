@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <link rel="stylesheet" href="style.css?v=3">
   <link rel="stylesheet" href="auth.css?v=2">
+  <link rel="stylesheet" href="profile.css?v=1">
   <style>
     /* Kritik kurallar: style.css gecikse bile düzen bozulmasın */
     .view { display: none; position: relative; height: 100%; }
@@ -22,66 +23,87 @@
 
     <header id="topbar">
       <img class="topbar-logo" src="logo.svg?v=3" alt="Nomiv">
-      <input id="search" type="search" placeholder="Куда поедем? Номер или остановка" autocomplete="off">
-      <button id="locate" type="button" aria-label="Моё местоположение">
+      <input id="search" type="search" data-i18n-ph="search_ph" placeholder="Куда поедем? Номер или остановка" autocomplete="off">
+      <button id="locate" type="button" data-i18n-aria="locate" aria-label="Моё местоположение">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
       </button>
     </header>
 
     <aside id="panel">
       <div class="sheet-head">
-        <h2>Маршруты</h2>
-        <span class="badge">демо</span>
+        <h2 data-i18n="routes">Маршруты</h2>
+        <span class="badge" data-i18n="demo">демо</span>
       </div>
       <ul id="routes"></ul>
-      <p class="note">Данные пока демонстрационные.</p>
+      <p class="note" data-i18n="demo_note">Данные пока демонстрационные.</p>
     </aside>
   </main>
 
   <section id="view-jobs" class="view page">
-    <h2>Работа</h2>
-    <p>Вакансии для водителей и кондукторов</p>
-    <span class="soon">Скоро</span>
+    <h2 data-i18n="jobs">Работа</h2>
+    <p data-i18n="jobs_sub">Вакансии для водителей и кондукторов</p>
+    <span class="soon" data-i18n="soon">Скоро</span>
   </section>
   <section id="view-saved" class="view page">
-    <h2>Избранное</h2>
-    <p>Сохранённые маршруты и остановки</p>
-    <span class="soon">Скоро</span>
+    <h2 data-i18n="saved">Избранное</h2>
+    <p data-i18n="saved_sub">Сохранённые маршруты и остановки</p>
+    <span class="soon" data-i18n="soon">Скоро</span>
   </section>
   <section id="view-chats" class="view page">
-    <h2>Чаты</h2>
-    <p>Сообщения и уведомления</p>
-    <span class="soon">Скоро</span>
+    <h2 data-i18n="chats">Чаты</h2>
+    <p data-i18n="chats_sub">Сообщения и уведомления</p>
+    <span class="soon" data-i18n="soon">Скоро</span>
   </section>
 
   <section id="view-profile" class="view page profile">
     <div class="ios-wrap">
-      <h1 class="ios-title">Профиль</h1>
+      <h1 class="ios-title" data-i18n="profile">Профиль</h1>
 
       <div class="ios-group">
         <div class="ios-user">
-          <div class="avatar" id="profAvatar">?</div>
+          <button type="button" class="avatar-btn" id="profAvatarBtn" data-i18n-aria="change_photo" aria-label="Изменить фото">
+            <span class="avatar" id="profAvatar">?</span>
+            <span class="avatar-cam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+          </button>
           <div class="who">
             <div class="name" id="profName">—</div>
             <div class="mail" id="profMail"></div>
           </div>
         </div>
+        <input type="file" id="profFile" accept="image/*" hidden>
+      </div>
+
+      <div class="ios-group">
+        <label class="ios-row has-input">
+          <span class="ios-icon gray"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span class="label" data-i18n="name">Имя</span>
+          <input type="text" class="ios-input" id="profNameInput" maxlength="40" autocomplete="name">
+        </label>
+        <button type="button" class="ios-row" id="profPhotoBtn">
+          <span class="ios-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+          <span class="label" data-i18n="change_photo">Изменить фото</span>
+          <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="ios-row warn" id="profPhotoRemove" hidden>
+          <span class="ios-icon red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></span>
+          <span class="label" data-i18n="remove_photo">Удалить фото</span>
+        </button>
       </div>
 
       <div class="ios-group">
         <button type="button" class="ios-row" data-goto="jobs">
           <span class="ios-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
-          <span class="label">Работа</span>
+          <span class="label" data-i18n="jobs">Работа</span>
           <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>
         </button>
         <button type="button" class="ios-row" data-goto="saved">
           <span class="ios-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
-          <span class="label">Избранное</span>
+          <span class="label" data-i18n="saved">Избранное</span>
           <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>
         </button>
         <button type="button" class="ios-row" data-goto="chats">
           <span class="ios-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
-          <span class="label">Чаты</span>
+          <span class="label" data-i18n="chats">Чаты</span>
           <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>
         </button>
       </div>
@@ -89,93 +111,110 @@
       <div class="ios-group">
         <label class="ios-row">
           <span class="ios-icon red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
-          <span class="label">Уведомления</span>
+          <span class="label" data-i18n="notif">Уведомления</span>
           <span class="ios-switch"><input type="checkbox" data-pref="notif"><span></span></span>
         </label>
         <label class="ios-row">
           <span class="ios-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-          <span class="label">Геолокация</span>
+          <span class="label" data-i18n="geo">Геолокация</span>
           <span class="ios-switch"><input type="checkbox" data-pref="geo"><span></span></span>
         </label>
         <div class="ios-row">
           <span class="ios-icon gray"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-          <span class="label">Язык</span>
-          <span class="value">Русский</span>
+          <span class="label" data-i18n="lang">Язык</span>
+          <span class="value" data-lang-name>Русский</span>
+          <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>
+          <select class="ios-select-overlay" data-lang-select data-i18n-aria="lang" aria-label="Язык">
+            <option value="ru">Русский</option>
+            <option value="ky">Кыргызча</option>
+            <option value="en">English</option>
+          </select>
         </div>
       </div>
 
       <div class="ios-group">
         <div class="ios-row">
           <span class="ios-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
-          <span class="label">О приложении</span>
+          <span class="label" data-i18n="about">О приложении</span>
           <span class="value">Nomiv 1.0</span>
         </div>
       </div>
 
       <div class="ios-group">
-        <button type="button" class="ios-row danger" id="profLogout">Выйти</button>
+        <button type="button" class="ios-row danger" id="profLogout" data-i18n="logout">Выйти</button>
       </div>
 
       <p class="ios-foot">Nomiv app</p>
     </div>
   </section>
 
-  <nav id="bottom-nav" aria-label="Основная навигация">
+  <nav id="bottom-nav" data-i18n-aria="nav_main" aria-label="Основная навигация">
     <div class="nav-inner">
       <span id="lamp" aria-hidden="true"></span>
 
       <button class="tab" type="button" data-view="jobs">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-        <span>Работа</span>
+        <span data-i18n="jobs">Работа</span>
       </button>
 
       <button class="tab" type="button" data-view="saved">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-        <span>Избранное</span>
+        <span data-i18n="saved">Избранное</span>
       </button>
 
-      <button class="tab center active" type="button" data-view="map" aria-label="Карта">
+      <button class="tab center active" type="button" data-view="map" data-i18n-aria="map" aria-label="Карта">
         <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
       </button>
 
       <button class="tab" type="button" data-view="chats">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-        <span>Чаты</span>
+        <span data-i18n="chats">Чаты</span>
       </button>
 
       <button class="tab" type="button" data-view="profile">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span>Профиль</span>
+        <span data-i18n="profile">Профиль</span>
       </button>
     </div>
   </nav>
 
-  <div id="auth-gate" role="dialog" aria-label="Вход в Nomiv">
+  <div id="auth-gate" role="dialog" data-i18n-aria="auth_aria" aria-label="Вход в Nomiv">
     <div class="auth-card" id="authCard">
       <div class="auth-beam" aria-hidden="true"></div>
+
+      <div class="lang-mini">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-lang-name>Русский</span>
+        <select data-lang-select data-i18n-aria="lang" aria-label="Язык">
+          <option value="ru">Русский</option>
+          <option value="ky">Кыргызча</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+
       <div class="auth-logo"><img src="logo.svg?v=3" alt="Nomiv"></div>
       <h2 id="authTitle">С возвращением</h2>
       <p class="auth-sub" id="authSub">Войдите, чтобы продолжить в Nomiv</p>
 
       <div class="auth-tabs" role="tablist">
-        <button type="button" role="tab" class="active" data-mode="login" aria-selected="true">Вход</button>
-        <button type="button" role="tab" data-mode="register" aria-selected="false">Регистрация</button>
+        <button type="button" role="tab" class="active" data-mode="login" aria-selected="true" data-i18n="tab_login">Вход</button>
+        <button type="button" role="tab" data-mode="register" aria-selected="false" data-i18n="tab_register">Регистрация</button>
       </div>
 
       <form id="authForm" data-mode="login" novalidate>
         <div class="field only-register">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <input id="authName" type="text" placeholder="Имя" autocomplete="name">
+          <input id="authName" type="text" data-i18n-ph="ph_name" placeholder="Имя" autocomplete="name">
         </div>
 
         <div class="field">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <input id="authEmail" type="email" placeholder="Email" autocomplete="email" inputmode="email">
+          <input id="authEmail" type="email" data-i18n-ph="ph_email" placeholder="Email" autocomplete="email" inputmode="email">
         </div>
 
         <div class="field">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <input id="authPass" type="password" placeholder="Пароль" autocomplete="current-password">
+          <input id="authPass" type="password" data-i18n-ph="ph_pass" placeholder="Пароль" autocomplete="current-password">
           <button type="button" class="pw-toggle" id="authPwToggle" aria-label="Показать пароль">
             <svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
             <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg>
@@ -190,7 +229,7 @@
           <span class="spinner" aria-hidden="true"></span>
         </button>
 
-        <div class="auth-or">или</div>
+        <div class="auth-or" data-i18n="or">или</div>
 
         <button type="button" class="auth-google" id="authGoogle">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
@@ -202,9 +241,12 @@
     </div>
   </div>
 
+  <div id="toast" role="status" aria-live="polite"></div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-  <script src="app.js?v=3"></script>
-  <script src="auth.js?v=2"></script>
+  <script src="i18n.js?v=1"></script>
+  <script src="app.js?v=4"></script>
+  <script src="auth.js?v=3"></script>
 </body>
 </html>
