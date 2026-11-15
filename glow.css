@@ -1,0 +1,52 @@
+/* ---------- Glow / shimmer effects ---------- */
+
+/* user location marker: glowing dot + pulse ring */
+.me-marker { background: none; border: 0; }
+.me-dot, .me-pulse { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; }
+.me-dot { background: #1b6ef3; border: 3px solid #fff; box-shadow: 0 0 14px 4px rgba(27, 110, 243, .75); }
+.me-pulse { background: rgba(27, 110, 243, .5); animation: me-pulse 2s ease-out infinite; }
+@keyframes me-pulse { 0% { transform: scale(1); opacity: .85; } 100% { transform: scale(3.6); opacity: 0; } }
+
+/* map controls */
+#locate { animation: glow-ring 3s ease-out infinite; }
+#locate.locating { animation-duration: 1s; }
+@keyframes glow-ring {
+  0% { box-shadow: 0 4px 12px rgba(47, 199, 177, .45), 0 0 0 0 rgba(47, 199, 177, .55); }
+  70%, 100% { box-shadow: 0 4px 12px rgba(47, 199, 177, .45), 0 0 0 14px rgba(47, 199, 177, 0); }
+}
+#topbar { transition: box-shadow .25s; }
+#topbar:focus-within { box-shadow: var(--shadow), 0 0 0 3px rgba(47, 199, 177, .25), 0 0 26px rgba(47, 199, 177, .4); }
+#routes li:hover, #routes li:active { box-shadow: 0 0 0 1px rgba(47, 199, 177, .6), 0 0 20px rgba(47, 199, 177, .35); }
+.badge { box-shadow: 0 0 12px rgba(47, 199, 177, .35); }
+.soon { animation: soon-glow 2.6s ease-in-out infinite; }
+@keyframes soon-glow { 0%, 100% { box-shadow: 0 0 0 rgba(47, 199, 177, 0); } 50% { box-shadow: 0 0 18px rgba(47, 199, 177, .55); } }
+
+/* bottom navigation */
+.tab.center { animation: center-glow 3.2s ease-in-out infinite; }
+@keyframes center-glow {
+  0%, 100% { box-shadow: 0 8px 20px rgba(47, 199, 177, .5), 0 0 0 0 rgba(47, 199, 177, 0); }
+  50% { box-shadow: 0 8px 24px rgba(47, 199, 177, .7), 0 0 26px 6px rgba(47, 199, 177, .5); }
+}
+#lamp { box-shadow: 0 0 22px rgba(47, 199, 177, .35); }
+
+/* auth card */
+.auth-card { box-shadow: 0 22px 54px rgba(36, 171, 151, .22), 0 0 46px rgba(47, 199, 177, .2); }
+.auth-logo { animation: logo-glow 3.4s ease-in-out infinite; }
+@keyframes logo-glow { 0%, 100% { box-shadow: 0 0 20px rgba(47, 199, 177, .3); } 50% { box-shadow: 0 0 38px 6px rgba(47, 199, 177, .6); } }
+.field input:focus { box-shadow: 0 0 0 4px rgba(47, 199, 177, .22), 0 0 18px rgba(47, 199, 177, .35); }
+.auth-submit { overflow: hidden; }
+.auth-submit::after { content: ''; position: absolute; top: 0; left: -70%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent); transform: skewX(-20deg); animation: btn-shine 3.8s ease-in-out infinite; pointer-events: none; }
+@keyframes btn-shine { 0%, 55% { left: -70%; } 100% { left: 140%; } }
+.lang-mini { box-shadow: 0 0 14px rgba(47, 199, 177, .3); }
+
+/* profile */
+.avatar { box-shadow: 0 0 0 3px rgba(47, 199, 177, .28), 0 0 22px rgba(47, 199, 177, .55); }
+.ios-icon.green { box-shadow: 0 0 12px rgba(47, 199, 177, .55); }
+.ios-icon.blue { box-shadow: 0 0 12px rgba(10, 132, 255, .5); }
+.ios-icon.orange { box-shadow: 0 0 12px rgba(255, 149, 0, .5); }
+.ios-icon.red { box-shadow: 0 0 12px rgba(255, 59, 48, .5); }
+.ios-switch input:checked + span { box-shadow: 0 0 14px rgba(47, 199, 177, .7); }
+
+@media (prefers-reduced-motion: reduce) {
+  #locate, .tab.center, .auth-logo, .soon, .me-pulse, .auth-submit::after { animation: none !important; }
+}

@@ -1,6 +1,6 @@
 (function () {
   var KEY = 'nomiv_lang';
-  var NAMES = { ru: 'Русский', ky: 'Кыргызча', en: 'English' };
+  var NAMES = { ru: 'Русский', ky: 'Кыргызча', tr: 'Türkçe', en: 'English' };
 
   var D = {
     ru: {
@@ -72,7 +72,12 @@
       photo_pick: 'Выберите изображение',
       photo_big: 'Файл слишком большой',
       name_ok: 'Имя сохранено',
-      name_fail: 'Не удалось сохранить имя'
+      name_fail: 'Не удалось сохранить имя',
+      geo_unsupported: 'Браузер не поддерживает геолокацию.',
+      geo_denied: 'Доступ к геолокации запрещён. Разрешите его для этого сайта в настройках браузера.',
+      geo_unavail: 'Не удалось определить местоположение. Проверьте GPS и службы геолокации.',
+      geo_timeout: 'Время ожидания истекло. Попробуйте ещё раз.',
+      geo_found: 'Вы здесь'
     },
     ky: {
       title: 'Nomiv — Бишкектин транспорту картада',
@@ -100,7 +105,7 @@
       name: 'Аты',
       change_photo: 'Сүрөттү өзгөртүү',
       remove_photo: 'Сүрөттү өчүрүү',
-      auth_aria: "Nomiv'ге кирүү",
+      auth_aria: 'Nomiv’ге кирүү',
       tab_login: 'Кирүү',
       tab_register: 'Катталуу',
       ph_name: 'Аты',
@@ -110,20 +115,20 @@
       hide_pw: 'Сыр сөздү жашыруу',
       or: 'же',
       login_title: 'Кайра кош келиңиз',
-      login_sub: "Nomiv'ди улантуу үчүн кириңиз",
+      login_sub: 'Nomiv’ди улантуу үчүн кириңиз',
       login_submit: 'Кирүү',
       login_google: 'Google аркылуу кирүү',
       noacc: 'Аккаунт жокпу?',
       go_register: 'Катталуу',
       reg_title: 'Аккаунт түзүү',
-      reg_sub: "Маршруттар жана жумуш бир жерде — Nomiv'ге кошулуңуз",
+      reg_sub: 'Маршруттар жана жумуш бир жерде — Nomiv’ге кошулуңуз',
       reg_submit: 'Катталуу',
       reg_google: 'Google аркылуу катталуу',
       hasacc: 'Аккаунт бар беле?',
       go_login: 'Кирүү',
       e_invalid: 'Email же сыр сөз туура эмес',
       e_exists: 'Бул email мурунтан катталган',
-      e_confirm: "Email'ди ырастаңыз — почтаңызды текшериңиз",
+      e_confirm: 'Email’ди ырастаңыз — почтаңызды текшериңиз',
       e_rate: 'Өтө көп аракет. Кийинчерээк кайталаңыз',
       e_short: 'Сыр сөз өтө кыска',
       e_google: 'Google аркылуу кирүү азырынча иштебейт',
@@ -135,7 +140,7 @@
       e_pass: 'Сыр сөз — кеминде 6 символ',
       e_noconn: 'Сервер менен байланыш жок. Кайра аракет кылыңыз.',
       e_google_start: 'Google аркылуу кирүүнү баштоо мүмкүн болгон жок.',
-      almost: "Дээрлик даяр! Каттоо каты жөнөтүлдү — email'ди ырастап, андан кийин кириңиз.",
+      almost: 'Дээрлик даяр! Каттоо каты жөнөтүлдү — email’ди ырастап, андан кийин кириңиз.',
       user: 'Колдонуучу',
       photo_ok: 'Сүрөт жаңыртылды',
       photo_removed: 'Сүрөт өчүрүлдү',
@@ -143,7 +148,88 @@
       photo_pick: 'Сүрөттү тандаңыз',
       photo_big: 'Файл өтө чоң',
       name_ok: 'Аты сакталды',
-      name_fail: 'Атын сактоо мүмкүн болгон жок'
+      name_fail: 'Атын сактоо мүмкүн болгон жок',
+      geo_unsupported: 'Браузер геолокацияны колдобойт.',
+      geo_denied: 'Геолокацияга уруксат берилген жок. Браузердин жөндөөлөрүнөн бул сайт үчүн уруксат бериңиз.',
+      geo_unavail: 'Жайгашкан жер аныкталган жок. GPS жана геолокация кызматтарын текшериңиз.',
+      geo_timeout: 'Күтүү убактысы бүттү. Кайра аракет кылыңыз.',
+      geo_found: 'Сиз ушул жердесиз'
+    },
+    tr: {
+      title: 'Nomiv — Bişkek ulaşımı haritada',
+      search_ph: 'Nereye gidiyoruz? Hat numarası veya durak',
+      locate: 'Konumum',
+      routes: 'Hatlar',
+      demo: 'demo',
+      demo_note: 'Veriler şimdilik demo amaçlıdır.',
+      routes_err: 'Hatlar yüklenemedi.',
+      jobs: 'İş',
+      jobs_sub: 'Şoförler ve biletçiler için ilanlar',
+      soon: 'Yakında',
+      saved: 'Favoriler',
+      saved_sub: 'Kayıtlı hatlar ve duraklar',
+      chats: 'Sohbetler',
+      chats_sub: 'Mesajlar ve bildirimler',
+      profile: 'Profil',
+      map: 'Harita',
+      nav_main: 'Ana gezinme',
+      notif: 'Bildirimler',
+      geo: 'Konum',
+      lang: 'Dil',
+      about: 'Uygulama hakkında',
+      logout: 'Çıkış yap',
+      name: 'Ad',
+      change_photo: 'Fotoğrafı değiştir',
+      remove_photo: 'Fotoğrafı sil',
+      auth_aria: 'Nomiv’e giriş',
+      tab_login: 'Giriş',
+      tab_register: 'Kayıt',
+      ph_name: 'Ad',
+      ph_email: 'E-posta',
+      ph_pass: 'Şifre',
+      show_pw: 'Şifreyi göster',
+      hide_pw: 'Şifreyi gizle',
+      or: 'veya',
+      login_title: 'Tekrar hoş geldin',
+      login_sub: 'Nomiv’e devam etmek için giriş yap',
+      login_submit: 'Giriş yap',
+      login_google: 'Google ile giriş yap',
+      noacc: 'Hesabın yok mu?',
+      go_register: 'Kayıt ol',
+      reg_title: 'Hesap oluştur',
+      reg_sub: 'Hatlar ve iş tek yerde — Nomiv’e katıl',
+      reg_submit: 'Kayıt ol',
+      reg_google: 'Google ile kayıt ol',
+      hasacc: 'Zaten hesabın var mı?',
+      go_login: 'Giriş yap',
+      e_invalid: 'E-posta veya şifre hatalı',
+      e_exists: 'Bu e-posta zaten kayıtlı',
+      e_confirm: 'E-postanı doğrula — gelen kutunu kontrol et',
+      e_rate: 'Çok fazla deneme yapıldı. Biraz sonra tekrar dene',
+      e_short: 'Şifre çok kısa',
+      e_google: 'Google ile giriş henüz etkin değil',
+      e_generic: 'Hata: ',
+      e_server: 'Sunucuya bağlanılamadı. İnternetini kontrol edip sayfayı yenile.',
+      e_server2: 'Sunucuya ulaşılamıyor. Sayfayı yenile.',
+      e_name: 'Adını yaz',
+      e_email: 'Geçerli bir e-posta yaz',
+      e_pass: 'Şifre en az 6 karakter olmalı',
+      e_noconn: 'Sunucuyla bağlantı yok. Tekrar dene.',
+      e_google_start: 'Google ile giriş başlatılamadı.',
+      almost: 'Neredeyse bitti! E-posta gönderdik — doğrula, sonra giriş yap.',
+      user: 'Kullanıcı',
+      photo_ok: 'Fotoğraf güncellendi',
+      photo_removed: 'Fotoğraf silindi',
+      photo_fail: 'Fotoğraf yüklenemedi',
+      photo_pick: 'Lütfen bir görsel seç',
+      photo_big: 'Dosya çok büyük',
+      name_ok: 'Ad kaydedildi',
+      name_fail: 'Ad kaydedilemedi',
+      geo_unsupported: 'Tarayıcın konumu desteklemiyor.',
+      geo_denied: 'Konum izni reddedildi. Tarayıcı ayarlarından bu site için konuma izin ver.',
+      geo_unavail: 'Konum belirlenemedi. GPS veya konum servislerini kontrol et.',
+      geo_timeout: 'Konum alınırken zaman aşımı oldu. Tekrar dene.',
+      geo_found: 'Buradasın'
     },
     en: {
       title: 'Nomiv — Bishkek transport on the map',
@@ -184,7 +270,7 @@
       login_sub: 'Sign in to continue to Nomiv',
       login_submit: 'Sign in',
       login_google: 'Sign in with Google',
-      noacc: "Don't have an account?",
+      noacc: 'Don’t have an account?',
       go_register: 'Sign up',
       reg_title: 'Create account',
       reg_sub: 'Routes and jobs in one place — join Nomiv',
@@ -214,7 +300,12 @@
       photo_pick: 'Please choose an image',
       photo_big: 'File is too large',
       name_ok: 'Name saved',
-      name_fail: 'Could not save the name'
+      name_fail: 'Could not save the name',
+      geo_unsupported: 'Your browser does not support geolocation.',
+      geo_denied: 'Location access was denied. Allow it for this site in your browser settings.',
+      geo_unavail: 'Could not determine your location. Check GPS and location services.',
+      geo_timeout: 'Timed out while getting your location. Try again.',
+      geo_found: 'You are here'
     }
   };
 
@@ -224,6 +315,7 @@
     if (saved && D[saved]) return saved;
     var n = (navigator.language || 'ru').toLowerCase().slice(0, 2);
     if (n === 'ky') return 'ky';
+    if (n === 'tr') return 'tr';
     if (n === 'en') return 'en';
     return 'ru';
   }
@@ -232,6 +324,19 @@
 
   function t(key) {
     return (D[lang] && D[lang][key]) || D.ru[key] || key;
+  }
+
+  // Dil seçicilerinin seçeneklerini NAMES listesinden üret (yeni dil eklemek için tek yer)
+  function buildSelects() {
+    document.querySelectorAll('select[data-lang-select]').forEach(function (s) {
+      s.innerHTML = '';
+      Object.keys(NAMES).forEach(function (code) {
+        var o = document.createElement('option');
+        o.value = code;
+        o.textContent = NAMES[code];
+        s.appendChild(o);
+      });
+    });
   }
 
   function apply() {
@@ -268,5 +373,6 @@
   });
 
   window.i18n = { t: t, setLang: setLang, apply: apply, get lang() { return lang; } };
+  buildSelects();
   apply();
 })();
